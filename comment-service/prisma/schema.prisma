@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  content   String
+  noteId    Int
+  userId    Int
+  userName  String   // ✅ Tambahkan field denormalisasi
+  createdAt DateTime @default(now())
+}
